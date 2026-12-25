@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -8,34 +9,66 @@
 *{box-sizing:border-box}
 body{
  margin:0;min-height:100vh;color:white;text-align:center;
- font-family:Georgia,serif;
- background:radial-gradient(ellipse at bottom,#17264c 0%,#080b20 65%,#02030c 100%);
- overflow-x:hidden
+ font-family:Georgia,serif;overflow-x:hidden;
+ background:radial-gradient(ellipse at bottom,#263b70 0%,#10152f 60%,#02030c 100%);
 }
 body:before{
- content:"";position:fixed;inset:0;pointer-events:none;
- background-image:radial-gradient(white 1px,transparent 1px);
- background-size:45px 45px;opacity:.5
+ content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+ background-image:radial-gradient(white 1px,transparent 1px),radial-gradient(#b9caff 1px,transparent 1px);
+ background-size:45px 45px,83px 83px;opacity:.55;
 }
-section{min-height:100vh;padding:35px 15px;display:flex;flex-direction:column;align-items:center;justify-content:center}
-h1{font-size:36px;color:#f9e8b5}
-input{padding:14px;border-radius:25px;border:1px solid #d8c48b;background:#10152d;color:white;text-align:center;font-size:18px}
-button{padding:12px 28px;border:1px solid #e7d39c;border-radius:30px;background:#d8c48b;color:#15152b;font-size:17px;margin:15px;cursor:pointer}
+section{
+ min-height:100vh;padding:30px 15px;display:flex;
+ flex-direction:column;align-items:center;justify-content:center;
+ position:relative;z-index:1;
+}
+h1{font-size:clamp(27px,7vw,36px);color:#f9e8b5}
+input{
+ padding:14px;border-radius:25px;border:1px solid #d8c48b;
+ background:#10152d;color:white;text-align:center;font-size:18px;
+}
+button{cursor:pointer}
+.start{
+ padding:13px 30px;border:1px solid #e7d39c;border-radius:30px;
+ background:#d8c48b;color:#15152b;font-size:17px;margin:15px;
+}
 #journey{display:none}
-.planets{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;max-width:440px;width:100%;margin:30px auto}
-.planet{border:0;background:transparent;color:white;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:8px;font-size:14px}
-.ball{width:65px;height:65px;border-radius:50%;box-shadow:inset -12px -8px 15px #0008,0 0 22px #ffffff30;animation:float 3s infinite ease-in-out}
-.planet:nth-child(1) .ball{background:linear-gradient(135deg,#aaa,#565b70)}
-.planet:nth-child(2) .ball{background:linear-gradient(135deg,#f6c58d,#9c5260)}
-.planet:nth-child(3) .ball{background:linear-gradient(135deg,#7bd4c1,#286b83)}
-.planet:nth-child(4) .ball{background:linear-gradient(135deg,#ed9278,#963d35)}
-.planet:nth-child(5) .ball{background:linear-gradient(135deg,#e9c58c,#a66b48)}
-.planet:nth-child(6) .ball{background:linear-gradient(135deg,#f3d9a3,#b28a58)}
-@keyframes float{50%{transform:translateY(-9px)}}
-#message{min-height:65px;font-size:21px;color:#f9e8b5;padding:15px;line-height:1.8}
+.planets{
+ display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+ gap:25px 12px;width:100%;max-width:440px;margin:25px auto 15px;
+}
+.planet{
+ padding:8px 2px;margin:0;border:0;background:transparent;
+ color:white;display:flex;flex-direction:column;align-items:center;
+ justify-content:center;gap:10px;font-size:16px;min-width:0;
+}
+.ball{
+ display:block;width:68px;height:68px;flex:0 0 68px;
+ border-radius:50%;box-shadow:inset -12px -8px 15px #0008,0 0 25px #ffffff40;
+ animation:float 3s infinite ease-in-out;
+}
+.planet:nth-child(1) .ball{background:radial-gradient(circle at 30% 25%,#ddd,#777 55%,#34394d)}
+.planet:nth-child(2) .ball{background:radial-gradient(circle at 30% 25%,#ffe0a8,#d28b83 55%,#70445d)}
+.planet:nth-child(3) .ball{background:radial-gradient(circle at 30% 25%,#b5f4d7,#3c9da5 55%,#17466c)}
+.planet:nth-child(4) .ball{background:radial-gradient(circle at 30% 25%,#ffc1a0,#d65b43 55%,#632b42)}
+.planet:nth-child(5) .ball{background:radial-gradient(circle at 30% 25%,#ffe3ad,#c38b58 55%,#704c40)}
+.planet:nth-child(6) .ball{background:radial-gradient(circle at 30% 25%,#ffe9bb,#c5a16b 55%,#735b49)}
+@keyframes float{50%{transform:translateY(-8px)}}
+#message{
+ width:min(92%,440px);min-height:76px;padding:16px;
+ display:flex;align-items:center;justify-content:center;
+ font-size:20px;line-height:1.8;color:#f9e8b5;
+ border:1px solid #ffffff35;border-radius:18px;
+ background:#ffffff0c;margin-top:12px;
+}
 #ending{display:none;margin-top:35px}
-.moon{font-size:100px;color:#f8e6ad;text-shadow:0 0 35px #f8e6ad}
-.couple{font-size:34px;margin-top:-72px;position:relative}
+.moon{font-size:110px;color:#f8e6ad;text-shadow:0 0 35px #f8e6ad}
+.couple{font-size:34px;margin-top:-75px;position:relative}
+@media(max-width:380px){
+ .ball{width:58px;height:58px;flex-basis:58px}
+ .planets{gap:20px 8px}
+ .planet{font-size:14px}
+}
 </style>
 </head>
 <body>
@@ -43,7 +76,7 @@ button{padding:12px 28px;border:1px solid #e7d39c;border-radius:30px;background:
 <h1>رحلة للقمر ☾</h1>
 <p>رحلة صغيرة ليك بين كواكب قلبي ❤️</p>
 <input id="password" type="password" placeholder="اكتب الباسورد">
-<button onclick="start()">ابدأ الرحلة</button>
+<button class="start" onclick="start()">ابدأ الرحلة</button>
 <p id="error"></p>
 </section>
 
